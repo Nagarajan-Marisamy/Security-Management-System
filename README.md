@@ -1,42 +1,91 @@
-# Security Management System 
+# Security Management System
 
-A console-based Java project that manages accounts using role-based access control.
+A console-based Java application that manages accounts using role-based access control (RBAC).
 
 ## Features
+
 - Login with `ADMIN`, `OFFICER`, and `USER` roles
 - Admin can list, add, and delete accounts
-- Officers can view accounts and run a security check
+- Officers can view accounts and run security checks
 - Passwords are stored as salted PBKDF2 hashes (not plain text)
-- Audit log records successful/failed logins and administrative actions
-- Data persists in `data/users.db` and `data/audit.log`
+- Audit logs record successful/failed logins and administrative actions
+- Data persistence using `data/users.db` and `data/audit.log`
 - Demonstrates interfaces, abstract classes, inheritance, exception handling, and multithreading
-- Deadlock-prevention demo uses a consistent lock order
+- Deadlock-prevention demonstration using a consistent lock order
 
 ## Requirements
-- JDK 17 or later
 
-## Run in VS Code / terminal
-Open a terminal in the project folder and run:
+- JDK 17 or later
+- Visual Studio Code (optional)
+- Java Extension Pack for VS Code (optional)
+
+## Project Structure
+
+```text
+Security-Management-System/
+│
+├── src/
+│   └── securitymanagement/
+│       └── Java source files
+│
+├── out/
+├── data/
+├── README.md
+└── .gitignore
+```
+
+## How to Run
+
+### 1. Open the Project
+
+Extract the downloaded ZIP file.
+
+If the extracted folder contains another folder named `Security-Management-System-main`, open the **inner folder** in VS Code.
+
+Make sure your terminal is opened in the folder containing `src`, not the outer downloaded folder.
+
+### 2. Compile the Project
+
+**Windows PowerShell:**
+
+```powershell
+mkdir out -Force
+javac -d out src/securitymanagement/*.java
+```
+
+**Linux / macOS / Git Bash:**
 
 ```bash
+mkdir -p out
 javac -d out src/securitymanagement/*.java
+```
+
+### 3. Run the Application
+
+```bash
 java -cp out securitymanagement.sms
 ```
 
-On Windows PowerShell, those commands work when the current directory is the project root.
+## First Login
 
-## First login
-On the first run, use:
-- Username: `admin`
-- Password: `admin123`
+On the first run, use the default administrator credentials:
 
-Immediately create a different administrator account and delete/retire the demo account when you have confirmed the new login works. This is a student/demo project, not a production identity system.
+| Field | Value |
+|---|---|
+| Username | `admin` |
+| Password | `admin123` |
 
-## Data files
-The program creates a `data` directory automatically:
-- `users.db` — account names, roles, salts, and password hashes
-- `audit.log` — timestamped audit events
+Immediately create a different administrator account and delete or retire the demo account after confirming the new login works.
 
-Do not commit real users' data or real audit logs to GitHub. The included `.gitignore` excludes them.
+## Data Files
 
+The application automatically creates a `data` directory.
 
+- `users.db` — Stores account names, roles, salts, and password hashes.
+- `audit.log` — Stores timestamped audit events.
+
+**Note:** Do not commit real users' data or audit logs to GitHub. The `.gitignore` file excludes these files.
+
+## Security Notice
+
+This is an educational/student project designed to demonstrate Java programming and basic security management concepts. It is not intended for production identity or access management systems.
